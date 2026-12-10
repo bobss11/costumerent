@@ -75,7 +75,9 @@
             {{-- Right side --}}
             <div class="hidden items-center gap-3 md:flex">
                 @auth
-                    <span class="hidden text-sm font-medium text-stone-500 lg:inline">{{ Auth::user()->name }}</span>
+                    <a href="{{ route('profile.edit') }}" class="hidden items-center gap-1.5 text-sm font-medium text-stone-600 transition hover:text-zinc-900 lg:inline-flex">
+                        <i class="ri-user-line"></i> {{ Auth::user()->name }}
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-stone-300 hover:text-zinc-900">
@@ -108,6 +110,7 @@
                     @if(Route::has('customer.rentals.index'))
                         <a href="{{ route('customer.rentals.index') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100">Sewa Saya</a>
                     @endif
+                    <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100">Profil</a>
                     <form method="POST" action="{{ route('logout') }}" class="mt-2">
                         @csrf
                         <button type="submit" class="w-full rounded-xl bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-zinc-800">Keluar</button>

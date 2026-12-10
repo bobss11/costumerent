@@ -55,6 +55,7 @@
             'Inventaris & Master' => [
                 ['label' => 'Kostum', 'icon' => 'ri-shirt-line', 'route' => 'admin.costumes.index'],
                 ['label' => 'Kategori', 'icon' => 'ri-price-tag-3-line', 'route' => 'admin.categories.index'],
+                ['label' => 'Kelola Pengguna', 'icon' => 'ri-group-line', 'route' => 'admin.users.index', 'admin_only' => true],
             ],
         ];
     @endphp
@@ -79,6 +80,10 @@
                         <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">{{ $groupLabel }}</p>
                         <div class="space-y-1">
                             @foreach($links as $link)
+                                @php
+                                    $adminOnly = $link['admin_only'] ?? false;
+                                @endphp
+                                @continue($adminOnly && ! (Auth::check() && Auth::user()->isAdmin()))
                                 @php
                                     $exists = Route::has($link['route']);
                                     $active = $exists && request()->routeIs($link['route'].'*');
@@ -121,6 +126,9 @@
                             </button>
                             <div x-show="menu" x-cloak @click.outside="menu = false"
                                  class="absolute right-0 mt-2 w-44 rounded-xl border border-stone-200 bg-white p-1.5 shadow-soft">
+                                <a href="{{ route('profile.edit') }}" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-50">
+                                    <i class="ri-user-settings-line"></i> Profil
+                                </a>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-600 hover:bg-rose-50">
