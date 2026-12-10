@@ -83,8 +83,11 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800">
+                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-stone-300 hover:text-zinc-900">
                         <i class="ri-login-box-line"></i> Masuk
+                    </a>
+                    <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800">
+                        <i class="ri-user-add-line"></i> Daftar
                     </a>
                 @endauth
             </div>
@@ -110,7 +113,8 @@
                         <button type="submit" class="w-full rounded-xl bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-zinc-800">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="block rounded-xl bg-zinc-900 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-zinc-800">Masuk</a>
+                    <a href="{{ route('login') }}" class="block rounded-xl border border-stone-200 px-4 py-2 text-center text-sm font-semibold text-stone-700 hover:bg-stone-50">Masuk</a>
+                    <a href="{{ route('register') }}" class="mt-2 block rounded-xl bg-zinc-900 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-zinc-800">Daftar</a>
                 @endauth
             </div>
         </div>

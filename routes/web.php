@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PickupController;
 use App\Http\Controllers\Admin\ReturnInspectionController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\CatalogController;
 use App\Http\Controllers\Customer\RentalController;
 use App\Http\Controllers\InvoiceController;
@@ -28,6 +29,9 @@ Route::get('/costumes/{costume}', [CatalogController::class, 'show'])->name('cos
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
+
+    Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register']);
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])

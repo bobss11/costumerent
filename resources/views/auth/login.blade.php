@@ -166,6 +166,11 @@
                     </div>
                     <p class="mt-3 text-center text-xs text-stone-400">Klik untuk mengisi kredensial otomatis &amp; langsung masuk.</p>
                 </div>
+
+                <p class="mt-7 text-center text-sm text-stone-500">
+                    Belum punya akun?
+                    <a href="{{ route('register') }}" class="font-semibold text-zinc-900 underline-offset-4 hover:underline">Daftar sekarang</a>
+                </p>
             </div>
         </div>
     </div>
