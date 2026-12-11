@@ -5,7 +5,7 @@
 # The UTF-8 locale is set explicitly to avoid "source sequence is illegal/
 # malformed utf-8" errors when PHP/Composer process non-ASCII content.
 
-FROM php:8.3-cli-bookworm
+FROM php:8.4-cli-bookworm
 
 # UTF-8 locale everywhere (the fix for the malformed-utf8 build error).
 ENV LANG=C.UTF-8 \
