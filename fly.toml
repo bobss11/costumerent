@@ -1,44 +1,44 @@
-# fly.toml — CostumeRent (Laravel 13) on Fly.io.
-# Adjust `app` to your actual Fly app name if it differs.
-app = "costumerent"
-primary_region = "sin"
+# fly.toml app configuration file generated for costumerent on 2026-12-11T19:05:48Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'costumerent'
+primary_region = 'nrt'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  APP_ENV = "production"
-  APP_DEBUG = "false"
-  APP_LOCALE = "id"
-  APP_FALLBACK_LOCALE = "en"
-  LOG_CHANNEL = "stderr"
-  LOG_LEVEL = "info"
-  # SQLite on a persistent volume keeps the demo self-contained (no external DB).
-  DB_CONNECTION = "sqlite"
-  DB_DATABASE = "/data/database.sqlite"
-  SESSION_DRIVER = "database"
-  CACHE_STORE = "database"
-  QUEUE_CONNECTION = "sync"
-  SESSION_SECURE_COOKIE = "true"
+  APP_DEBUG = 'false'
+  APP_ENV = 'production'
+  APP_FALLBACK_LOCALE = 'en'
+  APP_LOCALE = 'id'
+  CACHE_STORE = 'database'
+  DB_CONNECTION = 'sqlite'
+  DB_DATABASE = '/data/database.sqlite'
+  LOG_CHANNEL = 'stderr'
+  LOG_LEVEL = 'info'
+  QUEUE_CONNECTION = 'sync'
+  SESSION_DRIVER = 'database'
+  SESSION_SECURE_COOKIE = 'true'
 
-# Persistent volume for the SQLite database (create once with:
-#   fly volumes create data --size 1 --region sin)
-[mounts]
-  source = "data"
-  destination = "/data"
+[[mounts]]
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
   [http_service.concurrency]
-    type = "requests"
+    type = 'requests'
     hard_limit = 200
     soft_limit = 150
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "512mb"
+  size = 'shared-cpu-1x'
+  memory = '512mb'
