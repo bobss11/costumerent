@@ -10,6 +10,10 @@ primary_region = 'nrt'
   dockerfile = 'Dockerfile'
 
 [env]
+  # APP_KEY pinned here so no manual secret step is required (safe for a demo
+  # app whose only data is seeded). A Fly secret named APP_KEY, if set, still
+  # takes precedence over this value.
+  APP_KEY = 'base64:lPbizgnqgVNb+TrY1mkOr9M8wrZ4As+PvNywUm9rgxk='
   # APP_DEBUG temporarily true to surface the real error on screen; set back to
   # 'false' once the app is confirmed working.
   APP_DEBUG = 'true'
