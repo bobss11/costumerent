@@ -1,0 +1,56 @@
+# render.yaml — Render Blueprint for CostumeRent (Laravel 13).
+# Deploys the app as a Docker web service using the existing Dockerfile, with a
+# persistent disk for the SQLite database. All required env is set here so no
+# manual dashboard configuration is needed.
+#
+# To use: Render Dashboard → New → Blueprint → pick this repo. Render reads
+# this file and provisions the service automatically.
+
+services:
+  - type: web
+    name: costumerent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /login
+    envVars:
+      - key: APP_NAME
+        value: CostumeRent
+      - key: APP_ENV
+        value: production
+      # APP_DEBUG temporarily true to surface any error on screen; set to
+      # 'false' in the dashboard once the app is confirmed working.
+      - key: APP_DEBUG
+        value: "true"
+      # APP_KEY pinned so the app always has a valid encryption key (safe for a
+      # demo app whose only data is seeded). Rotate via the dashboard if needed.
+      - key: APP_KEY
+        value: base64:lPbizgnqgVNb+TrY1mkOr9M8wrZ4As+PvNywUm9rgxk=
+      - key: APP_LOCALE
+        value: id
+      - key: APP_FALLBACK_LOCALE
+        value: en
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: debug
+      # SQLite on a persistent disk keeps the demo self-contained.
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/data/database.sqlite
+      # File-based session/cache avoids any dependency on DB-backed tables.
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
