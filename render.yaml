@@ -1,7 +1,8 @@
 # render.yaml — Render Blueprint for CostumeRent (Laravel 13).
-# Deploys the app as a Docker web service using the existing Dockerfile, with a
-# persistent disk for the SQLite database. All required env is set here so no
-# manual dashboard configuration is needed.
+# Deploys the app as a Docker web service using the existing Dockerfile on
+# Render's free plan. All required env is set here so no manual dashboard
+# configuration is needed. SQLite runs on the container filesystem (reset on
+# each deploy; re-seeded automatically) because free plans have no disks.
 #
 # To use: Render Dashboard → New → Blueprint → pick this repo. Render reads
 # this file and provisions the service automatically.
@@ -36,11 +37,16 @@ services:
         value: stderr
       - key: LOG_LEVEL
         value: debug
-      # SQLite on a persistent disk keeps the demo self-contained.
+      # SQLite on the container filesystem. NOTE: Render's FREE plan does not
+      # support persistent disks, so the DB lives inside the container and is
+      # reset on each deploy — the entrypoint re-seeds demo data automatically,
+      # so the app is always populated. To make data persistent, switch `plan`
+      # to a paid tier and re-add a `disk:` block mounted at e.g. /var/data,
+      # then set DB_DATABASE to /var/data/database.sqlite.
       - key: DB_CONNECTION
         value: sqlite
       - key: DB_DATABASE
-        value: /var/data/database.sqlite
+        value: /app/database/database.sqlite
       # File-based session/cache avoids any dependency on DB-backed tables.
       - key: SESSION_DRIVER
         value: file
@@ -50,7 +56,3 @@ services:
         value: sync
       - key: SESSION_SECURE_COOKIE
         value: "true"
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
